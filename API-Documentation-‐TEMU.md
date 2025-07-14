@@ -33,7 +33,7 @@ curl_setopt($curl_handle, CURLOPT_POSTFIELDS, json_encode(array(
 )));
 $buffer = curl_exec($curl_handle);
 curl_close($curl_handle);
-
+?>
 
 ```
 
@@ -91,9 +91,11 @@ The following is a JSON response without Error(s).
       "booked_packet_status": "string",
       "activity_date": "string",
       "status_reamrks": "string",
-      /*itwillshowthereceivernameincaseofpacketdeliveryandreasonifpacketispending/returnwithanyreason*/"reverseCN": "string(KI000000001)",
-      /*ifthetrackednumbersisVPCCN,
-      elsethiswillnotappear*//*Trackingdetailwillbeinloop*/"Tracking Detail": [
+      /*it will show the receiver name in case of packet delivery and reason if packet is pending/return with any reason*/
+      "reverseCN": "string(KI000000001)",
+      /*if the tracked numbers is VPC CN, else this will not appear*/
+      /*Tracking detail will be in loop*/
+      "Tracking Detail": [
         {
           "Status";: "string",
           "Reciever Name": "string",
@@ -101,7 +103,7 @@ The following is a JSON response without Error(s).
           "Reason": "string"
         }
       ]
-    }/*FormorethanOneTrackNumbersbelowsectionwillrepeated*/,
+    }/*For more than One Track Numbers below section will be repeated*/,
     {
       "booking_date": "dd/mm/YY",
       "track_number": "string",
@@ -131,10 +133,11 @@ The following is a JSON response without Error(s).
       "booked_packet_status": "string",
       "activity_date": "string",
       "status_remarks": "string",
-      /*itwillshowthereceivernameincaseofpacketdeliveryandreason,
-      ifpacketispending/returnwithanyreason*/"reverseCN": "string(KI000000001)",
-      /*ifthetrackednumbersisVPCCN,
-      elsethiswillnotappear*//*Trackingdetailwillbeshowninloop*/"Tracking Detail": [
+      /*it will show the receiver name in case of packet delivery and reason, if packet is pending/return with any reason */
+      "reverseCN": "string(KI000000001)",
+      /*if the tracked numbers is VPC CN, else this will not appear*/
+      /*Tracking detail will be shown in loop*/
+      "Tracking Detail": [
         {
           "Staus": "string",
           "Reciever Name": "string",
@@ -262,3 +265,71 @@ The following is a XML response without Error(s).
 			</packetList>
 		</xml> 
 ```
+
+# POST Book Packets
+## Description:
+This resource will be used to book packets. 
+
+### Staging Links:
+```
+https://merchantapistaging.leopardscourier.com/api/temu/bookPacket/temu/format/xml/ For 'XML' format
+https://merchantapistaging.leopardscourier.com/api/temu/bookPacket/temu/format/json/ For 'JSON' format
+```
+
+### Production Links:
+```
+https://merchantapi.leopardscourier.com/api/temu/bookPacket/temu/format/xml/ For 'XML' format
+https://merchantapi.leopardscourier.com/api/temu/bookPacket/temu/format/json/ For 'JSON' format
+```
+## API REQUEST:
+The following is a sample API request using cURL in PHP. 
+```
+<?php
+
+$curl = curl_init();
+
+curl_setopt_array($curl, array(
+  CURLOPT_URL => 'https://merchantapi.leopardscourier.com/api/bookPacket/temu/format/json',
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_ENCODING => '',
+  CURLOPT_MAXREDIRS => 10,
+  CURLOPT_TIMEOUT => 0,
+  CURLOPT_FOLLOWLOCATION => true,
+  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+  CURLOPT_CUSTOMREQUEST => 'POST',
+  CURLOPT_POSTFIELDS =>'{
+    "api_key":"487F7B22F68312D2C1BBC93B1AEA445B1730192371",
+    "api_password":"123456",
+    "booked_packet_weight":"500",
+    "booked_packet_no_piece":"1",
+    "booked_packet_collect_amount": "0",
+    "booked_packet_order_id":"Test123456",
+    "origin_city": "",
+    "destination_city":"",
+    "shipment_type": "",
+    "shipment_name_eng":"",
+    "shipment_email":"",
+    "shipment_phone":"",
+    "shipment_address":"",
+    "consignment_name_eng":"",
+    "consignment_email":"",
+    "consignment_phone":"",
+    "consignment_address":"",
+    "special_instructions":"",
+    "return_address":"",
+    "return_city" :""
+}',
+  CURLOPT_HTTPHEADER => array(
+    'Content-Type: application/json'
+  ),
+));
+
+$response = curl_exec($curl);
+
+curl_close($curl);
+echo $response;
+
+```
+
+API Response
+The following is a JSON response with Error(s).
