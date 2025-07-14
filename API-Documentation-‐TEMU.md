@@ -1,0 +1,264 @@
+# GET & POST Track Booked Packet
+
+## Description:
+This resource will be used to track packets. 
+
+### Staging Links:
+```
+https://merchantapistaging.leopardscourier.com/api/temu/trackBookedPacket/format/xml/ For 'XML' format
+https://merchantapistaging.leopardscourier.com/api/temu/trackBookedPacket/format/json/ For 'JSON' format
+```
+
+### Production Links:
+```
+https://merchantapi.leopardscourier.com/api/temu/trackBookedPacket/format/xml/ For 'XML' format
+https://merchantapi.leopardscourier.com/api/temu/trackBookedPacket/format/json/ For 'JSON' format
+```
+## API REQUEST:
+The following is a sample API request using cURL in PHP. 
+```
+<?php
+$curl_handle = curl_init();
+// For Direct Link Access use below commented link
+curl_setopt($curl_handle, CURLOPT_URL, 'https://merchantapistaging.leopardscourier.com/api/trackBookedPacket/?api_key=XXXX&api_password=XXXX&track_numbers=XXXXXXXX'); // For Get Direct Link
+curl_setopt($curl_handle, CURLOPT_URL, 'https://merchantapistaging.leopardscourier.com/api/trackBookedPacket/format/json/'); // Write here or Production Link
+curl_setopt($curl_handle, CURLOPT_RETURNTRANSFER, 1);
+curl_setopt($curl_handle, CURLOPT_POST, 1);
+curl_setopt($curl_handle, CURLOPT_POSTFIELDS, json_encode(array(
+    'api_key' => 'your_api_key',
+    'api_password' => 'your_api_password',
+    'track_numbers' => 'string'
+    // E.g. 'XXYYYYYYYY' OR 'XXYYYYYYYY,XXYYYYYYYY,XXYYYYYY' 10 Digits each number
+    
+)));
+$buffer = curl_exec($curl_handle);
+curl_close($curl_handle);
+
+
+```
+
+API Response
+The following is a JSON response with Error(s). 
+```
+{
+  "status": 0,
+  "error": "string",
+  "packet_list": null
+}
+
+The following is a XML response with Error(s). 
+
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<status>0</status>
+	<error>string</error>
+	<packet_list/>
+</xml>
+```
+
+The following is a JSON response without Error(s). 
+```
+{
+  "status": 1,
+  "error": 0,
+  "packet_list": [
+    {
+      "booking_date": "dd/mm/YY",
+      "track_number": "string",
+      "track_number_short": "int",
+      "booked_packet_weight": "int",
+      "booked_packet_vol_weight_w": "int",
+      "booked_packet_vol_weight_h": "int",
+      "booked_packet_vol_weight_l": "int",
+      "booked_packet_no_piece": "int",
+      "booked_packet_collect_amount": "int",
+      "booked_packet_order_id": "string",
+      "origin_city_name": "string",
+      "destination_city_name": "string",
+      "invoice_number": "string",
+      "invoice_date": "string",
+      "shipment_name_eng": "string",
+      "shipment_email": "string",
+      "shipment_phone": "int",
+      "shipment_address": "string",
+      "consignment_name_eng": "string",
+      "consignment_email": "string",
+      "consignment_phone": "int",
+      "consignment_phone_two": "int",
+      "consignment_phone_three": "int",
+      "consignment_address": "string",
+      "special_instructions": "string",
+      "booked_packet_status": "string",
+      "activity_date": "string",
+      "status_reamrks": "string",
+      /*itwillshowthereceivernameincaseofpacketdeliveryandreasonifpacketispending/returnwithanyreason*/"reverseCN": "string(KI000000001)",
+      /*ifthetrackednumbersisVPCCN,
+      elsethiswillnotappear*//*Trackingdetailwillbeinloop*/"Tracking Detail": [
+        {
+          "Status";: "string",
+          "Reciever Name": "string",
+          "Activity Date": "yyyy-mm-dd",
+          "Reason": "string"
+        }
+      ]
+    }/*FormorethanOneTrackNumbersbelowsectionwillrepeated*/,
+    {
+      "booking_date": "dd/mm/YY",
+      "track_number": "string",
+      "track_number_short": "int",
+      "booked_packet_weight": "int",
+      "booked_packet_vol_weight_w": "int",
+      "booked_packet_vol_weight_h": "int",
+      "booked_packet_vol_weight_l": "int",
+      "booked_packet_no_piece": "int",
+      "booked_packet_collect_amount": "int",
+      "booked_packet_order_id": "string",
+      "origin_city_name": "string",
+      "destination_city_name": "string",
+      "invoice_number": "string",
+      "invoice_date": "string",
+      "shipment_name_eng": "string",
+      "shipment_email": "string",
+      "shipment_phone": "int",
+      "shipment_address": "string",
+      "consignment_name_eng": "string",
+      "consignment_email": "string",
+      "consignment_phone": "int",
+      "consignment_phone_two": "int",
+      "consignment_phone_three": "int",
+      "consignment_address": "string",
+      "special_instructions": "string",
+      "booked_packet_status": "string",
+      "activity_date": "string",
+      "status_remarks": "string",
+      /*itwillshowthereceivernameincaseofpacketdeliveryandreason,
+      ifpacketispending/returnwithanyreason*/"reverseCN": "string(KI000000001)",
+      /*ifthetrackednumbersisVPCCN,
+      elsethiswillnotappear*//*Trackingdetailwillbeshowninloop*/"Tracking Detail": [
+        {
+          "Staus": "string",
+          "Reciever Name": "string",
+          "Activity Date": "yyyy-mm-dd",
+          "Reason": "string"
+        }
+      ]
+    }
+  ]
+}
+```
+ 
+
+The following is a XML response without Error(s). 
+
+```
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<status>1</status>
+	<error>0</error>
+	<packetList>
+		<item>
+			<booking_date>dd/mm/YY</booking_date>
+			<track_number>int</track_number>
+			<track_number_short>int</track_number_short>
+			<booked_packet_weight>int</booked_packet_weight>
+			<booked_packet_vol_weight_w>int</booked_packet_vol_weight_w> /* If no value found it will <booked_packet_vol_weight_w/> */ 
+ 
+			<booked_packet_vol_weight_h>int</booked_packet_vol_weight_h> /* If no value found it will <booked_packet_vol_weight_h/> */ 
+
+			<booked_packet_vol_weight_l>int</booked_packet_vol_weight_l> /* If no value found it will <booked_packet_vol_weight_l/> */ 
+
+			<booked_packet_no_piece>int</booked_packet_no_piece>
+			<booked_packet_collect_amount>int</booked_packet_collect_amount>
+			<booked_packet_order_id>string</booked_packet_order_id> /* If no value found it will <booked_packet_order_id/> */ 
+
+			<origin_city_name>string</origin_city_name>
+			<destination_city_name>string</destination_city_name>
+			<invoice_number>string</invoice_number>
+			<invoice_date>string</invoice_date>
+			<shipment_name_eng>string</shipment_name_eng>
+			<shipment_email>string</shipment_email>
+			<shipment_phone>int</shipment_phone>
+			<shipment_address>string</shipment_address>
+			<consignment_name_eng>string</consignment_name_eng>
+			<consignment_email>string</consignment_email>
+			<consignment_phone>int</consignment_phone>
+			<consignment_phone_two>int
+			</consignment_phone>
+			<consignment_phone_three>int
+			</consignment_phone>
+			<consignment_address>string</consignment_address>
+			<special_instructions>string</special_instructions>
+			<booked_packet_status>string</booked_packet_status>
+			<acitivity_date>string</acitivity_date>
+			<status_remarks>string</status_remarks> /* It will show the receiver name in case of packet delivery and reason if packet is pending/return with any reason */ 
+
+			<reverseCN>string(KI000000001)</reverseCN> /* if the tracked numbers is VPC CN, else this will not appear */ 
+
+			<TrackingDetail> /* Tracking detail will be shown in loop */ 
+
+				<item>
+					<Status>string</Status>
+					<Reciever_Name>string</Reciever_Name>
+					<Activity_Date>Date
+					</
+					<Activity_Date>
+						<Activity_Time>Time</Activity_Time>
+						<Reason>string</Reason>
+					</item>
+				</TrackingDetail>
+			</item> 
+/* For more than One Track Numbers 'item' section will repeated */ 
+
+			<item>
+				<booking_date>dd/mm/YY</booking_date>
+				<track_number>int</track_number>
+				<track_number_short>int</track_number_short>
+				<booked_packet_weight>int</booked_packet_weight>
+				<booked_packet_vol_weight_w>int</booked_packet_vol_weight_w> /* If no value found it will <booked_packet_vol_weight_w/> */ 
+
+				<booked_packet_vol_weight_h>int</booked_packet_vol_weight_h> /* If no value found it will <booked_packet_vol_weight_h/> */ 
+
+				<booked_packet_vol_weight_l>int</booked_packet_vol_weight_l> /* If no value found it will <booked_packet_vol_weight_l/> */ 
+
+				<booked_packet_no_piece>int</booked_packet_no_piece>
+				<booked_packet_collect_amount>int</booked_packet_collect_amount>
+				<booked_packet_order_id>string</booked_packet_order_id>
+				<origin_city_name>string</origin_city_name>
+				<destination_city_name>string</destination_city_name>
+				<invoice_number>string</invoice_number>
+				<invoice_date>string</invoice_date>
+				<shipment_name_eng>string</shipment_name_eng>
+				<shipment_email>string</shipment_email>
+				<shipment_phone>int</shipment_phone>
+				<shipment_address>string</shipment_address>
+				<consignment_name_eng>string</consignment_name_eng>
+				<consignment_email>string</consignment_email>
+				<consignment_phone>int</consignment_phone>
+				<consignment_phone_two>int
+				</consignment_phone>
+				<consignment_phone_three>int
+				</consignment_phone>
+				<consignment_address>string</consignment_address>
+				<special_instructions>string</special_instructions>
+				<booked_packet_status>string</booked_packet_status>
+				<acitivity_date>string</acitivity_date>
+				<stauts_remarks>string</stauts_remarks> /* It will show the receiver name in case of packet delivery and reason if packet is pending/return with any reason */ 
+
+				<reverseCN>string(KI000000001)</reverseCN> /* if the tracked numbers is VPC CN, else this will not appear */ 
+
+				<TrackingDetail> /* Tracking detail will be shown in loop */ 
+
+					<item>
+						<Status>string</Status>
+						<Reciever_Name>string</Reciever_Name>
+						<Activity_Date>Date
+						</
+						<Activity_Date>
+							<Activity_Time>Time</Activity_Time>
+							<Reason>string</Reason>
+						</item>
+					</TrackingDetail>
+				</item>
+			</packetList>
+		</xml> 
+```
