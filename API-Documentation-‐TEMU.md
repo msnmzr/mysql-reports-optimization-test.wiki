@@ -45,9 +45,9 @@ The following is a JSON response with Error(s).
   "error": "string",
   "packet_list": null
 }
-
+```
 The following is a XML response with Error(s). 
-
+```
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<status>0</status>
@@ -103,7 +103,7 @@ The following is a JSON response without Error(s).
           "Reason": "string"
         }
       ]
-    }/*For more than One Track Numbers below section will be repeated*/,
+    } /*For more than One Track Numbers below section will be repeated*/,
     {
       "booking_date": "dd/mm/YY",
       "track_number": "string",
@@ -150,9 +150,7 @@ The following is a JSON response without Error(s).
 }
 ```
  
-
 The following is a XML response without Error(s). 
-
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
@@ -266,20 +264,20 @@ The following is a XML response without Error(s).
 		</xml> 
 ```
 
-# POST Book Packets
+# POST Book a Packet
 ## Description:
-This resource will be used to book packets. 
+This resource will be used to book single packet. 
 
 ### Staging Links:
 ```
-https://merchantapistaging.leopardscourier.com/api/temu/bookPacket/temu/format/xml/ For 'XML' format
-https://merchantapistaging.leopardscourier.com/api/temu/bookPacket/temu/format/json/ For 'JSON' format
+https://merchantapistaging.leopardscourier.com/api/temu/bookPacket/format/xml/ For 'XML' format
+https://merchantapistaging.leopardscourier.com/api/temu/bookPacket/format/json/ For 'JSON' format
 ```
 
 ### Production Links:
 ```
-https://merchantapi.leopardscourier.com/api/temu/bookPacket/temu/format/xml/ For 'XML' format
-https://merchantapi.leopardscourier.com/api/temu/bookPacket/temu/format/json/ For 'JSON' format
+https://merchantapi.leopardscourier.com/api/temu/bookPacket/format/xml/ For 'XML' format
+https://merchantapi.leopardscourier.com/api/temu/bookPacket/format/json/ For 'JSON' format
 ```
 ## API REQUEST:
 The following is a sample API request using cURL in PHP. 
@@ -298,26 +296,26 @@ curl_setopt_array($curl, array(
   CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
   CURLOPT_CUSTOMREQUEST => 'POST',
   CURLOPT_POSTFIELDS =>'{
-    "api_key":"487F7B22F68312D2C1BBC93B1AEA445B1730192371",
-    "api_password":"123456",
-    "booked_packet_weight":"500",
-    "booked_packet_no_piece":"1",
-    "booked_packet_collect_amount": "0",
-    "booked_packet_order_id":"Test123456",
-    "origin_city": "",
-    "destination_city":"",
-    "shipment_type": "",
-    "shipment_name_eng":"",
-    "shipment_email":"",
-    "shipment_phone":"",
-    "shipment_address":"",
-    "consignment_name_eng":"",
-    "consignment_email":"",
-    "consignment_phone":"",
-    "consignment_address":"",
-    "special_instructions":"",
-    "return_address":"",
-    "return_city" :""
+    "api_key":"'your_api_key",
+    "api_password":"'your_api_password",
+    "booked_packet_weight":int, // Weight should in 'Grams' e.g. '2000'
+    "booked_packet_no_piece":int, // No. of Pieces should an Integer Value
+    "booked_packet_collect_amount": int, // Collection Amount on Delivery
+    "booked_packet_order_id": 'string', // Optional Filed, (If any) Order ID of Given Product
+    "origin_city": 'string', // 'self' or complete city name like 'Karachi'
+    "destination_city": 'string', // 'self' or complete city name like 'Karachi'
+    "shipment_type": 'string', // Optional Field (You can keep it empty so it will pick default value i.e. "overnight"), Type Shipment type name here 
+    "shipment_name_eng": 'string', // 'self' or 'Type any other Name here' 
+    "shipment_email": 'string', // Params: 'self' or 'Type any other Email here'
+    "shipment_phone": 'string', // Params: 'self' or 'Type any other Phone Number here', 
+    "shipment_address": 'string', // Params: 'self' or 'Type any other Address here'
+    "consignment_name_eng": 'string', // Type Consignee Name here 
+    "consignment_email": 'string', // Optional Field (You can keep it empty), Type Consignee Email here 
+    "consignment_phone": 'string', // Type Consignee Phone Number here 
+    "consignment_address": 'string', // Optional Field (You can keep it empty), Type Consignee Second Phone Number here 
+    "special_instructions": 'string', // Type any instruction here regarding booked packet 
+    "return_address": 'string', // Optional Field (You can keep it empty) - If 'return_address' is empty, then the address of shipper will be added as return address
+    "return_city" : 'string', // Optional Field (You can keep it empty) - If 'return_city' is empty, then shipper's origin city will be return city 
 }',
   CURLOPT_HTTPHEADER => array(
     'Content-Type: application/json'
@@ -331,5 +329,43 @@ echo $response;
 
 ```
 
-API Response
+## API Response
 The following is a JSON response with Error(s).
+```
+{
+    "status": 0,
+    "error": "string",
+    "track_number": null,
+    "slip_link": null
+}
+```
+The following is a XML response with Error(s).
+```
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<status>0</status>
+	<error>string</error>
+	<track_number/>
+	<slip_link/>
+</xml> 
+```
+The following is a JSON response without Error(s). 
+```
+{
+  "status": 1,
+  "error": 0,
+  "track_number": "string",
+  "slip_link": "string" //Copy this URL in Browser to Get Slip
+}
+```
+The following is a XML response without Error(s). 
+```
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<status>1</status>
+	<error>0</error>
+	<track_number>string</track_number>
+	<slip_link>string</slip_link> /* Copy this URL in Browser to Get Slip */ 
+
+</xml> 
+```
